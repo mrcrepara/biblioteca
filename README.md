@@ -1,4 +1,4 @@
-# RV Biblioteca PRO — V1.0
+# RV Biblioteca PRO — V2.1
 
 Aplicação web pessoal em português de Portugal. Não necessita de instalação de dependências nem de um servidor de base de dados.
 
@@ -20,3 +20,23 @@ Em Definições, exporta um backup JSON e importa-o no outro dispositivo. A rest
 A pesquisa ISBN consulta o serviço externo Open Library. Não encontra necessariamente todas as edições portuguesas; usa o preenchimento manual nesses casos.
 Podes adicionar URL de capa ou uma fotografia. O armazenamento de fotografias está sujeito ao limite do navegador.
 Os valores iniciais editáveis são 50 € de orçamento mensal e 20 livros de objetivo anual.
+
+## V2.0 — Biblioteca digital
+Substitui os ficheiros antigos pelos desta versão, no mesmo repositório e URL. Mantém a pasta vendor/ com os ficheiros PDF.js. Não elimines os dados do navegador.
+- Abre Biblioteca digital e importa PDF/EPUB. Os originais ficam em IndexedDB, não são enviados a um servidor.
+- O PDF usa a primeira página como capa quando consegue renderizá-la. O EPUB usa a imagem de capa incorporada, quando existente. Sem capa ou metadados válidos, podes editar manualmente.
+- Leitor PDF página a página; leitor EPUB por capítulos, com formatação simplificada e imagens incorporadas compatíveis. Não abre DRM, ficheiros protegidos por palavra-passe ou formatos não suportados.
+- A posição, os marcadores e os favoritos são guardados no mesmo navegador.
+- Em Definições, a opção Backup completo cria um ZIP com catálogo e ficheiros digitais. O backup JSON normal inclui apenas o catálogo. Guarda a cópia num disco pessoal, não no GitHub. Para transferir entre PC e iPhone, usa o backup completo ou associa os ficheiros novamente.
+- Recomendado: GitHub Pages ou outro servidor HTTPS. O leitor PDF depende de módulos e workers, portanto abrir index.html através de file:// pode não funcionar. Safari e Chrome atuais recomendados.
+- PDF.js 5.6.205, licença Apache-2.0, disponível em vendor/LICENSE-PDFJS.txt.
+
+## V2.1 — Painel de leitura e apontamentos
+- No painel principal, o progresso geral exclui a lista de desejos; o total de registos inclui também desejos. Há uma lista com percentagem por livro e um botão para continuar.
+- A percentagem de PDF e livros físicos é calculada pelas páginas registadas; para EPUB, pela posição mais avançada em capítulos (estimativa, pois os capítulos têm comprimentos diferentes). A última posição mantém-se separada do progresso.
+- No leitor digital, usa Notas para criar apontamentos e frases favoritas associados à página/capítulo. Podes editar, eliminar, clicar no apontamento para voltar à posição e exportar por livro. Para livros físicos, usa Apontamentos e introduz a página manualmente.
+- A secção Notas e avaliações pesquisa os apontamentos, as notas gerais, o título e o autor.
+- O tempo de leitura é uma estimativa do tempo que o leitor digital fica ativo e visível; não mede a atenção real.
+- Objetivos mostra o histórico de livros concluídos e o tempo aproximado por mês. Usa Concluir no leitor para registar a data de conclusão.
+- Não se alterou a chave dos dados nem a base IndexedDB; atualizar no mesmo URL e navegador mantém os ficheiros e os registos, desde que não se limpe o armazenamento. Faz um backup completo antes de atualizar.
+- Atualiza os ficheiros todos no GitHub (incluindo vendor/). Se ainda vires a versão antiga depois da publicação, atualiza a página ou fecha e reabre a aplicação. A sincronização de dispositivos continua a ser manual, através de backup.
