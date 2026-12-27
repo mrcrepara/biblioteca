@@ -1,4 +1,4 @@
-# RV Biblioteca PRO — V2.2
+# RV Biblioteca PRO — V2.3
 
 Aplicação web pessoal em português de Portugal. Não necessita de instalação de dependências nem de um servidor de base de dados.
 
@@ -48,3 +48,10 @@ Substitui os ficheiros antigos pelos desta versão, no mesmo repositório e URL.
 - O botão Backup completo está também no topo da Biblioteca digital.
 - Não é necessário reimportar livros. Atualiza os ficheiros no mesmo repositório, mantendo o mesmo URL e o armazenamento do navegador. Os mecanismos de recuperação não alteram a posição de leitura, os marcadores nem as notas.
 - Algumas edições não têm imagem incorporada; nesses casos usa a pesquisa online ou uma imagem manual. Os PDFs são apresentados pela imagem da primeira página, que nem sempre corresponde à capa editorial.
+
+## V2.3 — Recuperação de capas reforçada
+- A recuperação de PDF tenta renderizar a primeira página e, se isso falhar, procura diretamente imagens JPEG incorporadas no ficheiro. É uma alternativa independente do leitor PDF. A primeira imagem vertical encontrada pode não ser a capa editorial; confirma a edição.
+- Para EPUB há uma tentativa adicional de localizar imagens de capa no arquivo, mesmo quando os metadados não podem ser lidos.
+- Recuperar capas apresenta detalhes por livro quando a recuperação falha, distinguindo ficheiro ausente, falha do leitor e falta de espaço.
+- Pesquisar em lote consulta a Open Library (título e autor; os ficheiros não são enviados). Revê e seleciona as propostas corretas antes de guardar. Os resultados dependem do catálogo externo e da ligação à Internet.
+- Mantém o mesmo URL, a chave de armazenamento e a base de dados IndexedDB; não altera notas, progresso nem marcadores durante a recuperação. Não limpes os dados do navegador.
