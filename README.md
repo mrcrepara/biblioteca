@@ -1,4 +1,4 @@
-# RV Biblioteca PRO — V2.3
+# RV Biblioteca PRO — V2.4
 
 Aplicação web pessoal em português de Portugal. Não necessita de instalação de dependências nem de um servidor de base de dados.
 
@@ -55,3 +55,13 @@ Substitui os ficheiros antigos pelos desta versão, no mesmo repositório e URL.
 - Recuperar capas apresenta detalhes por livro quando a recuperação falha, distinguindo ficheiro ausente, falha do leitor e falta de espaço.
 - Pesquisar em lote consulta a Open Library (título e autor; os ficheiros não são enviados). Revê e seleciona as propostas corretas antes de guardar. Os resultados dependem do catálogo externo e da ligação à Internet.
 - Mantém o mesmo URL, a chave de armazenamento e a base de dados IndexedDB; não altera notas, progresso nem marcadores durante a recuperação. Não limpes os dados do navegador.
+
+## V2.4 — Importação do Calibre
+1. No PC, abre a RV Biblioteca PRO no mesmo endereço de sempre.
+2. Em Biblioteca digital (ou Definições), seleciona Importar do Calibre.
+3. Seleciona a pasta da biblioteca Calibre (habitualmente Calibre Library), ou uma pasta exportada que inclua os ficheiros OPF e as capas.
+4. Confirma os destinos e os livros selecionados. O catálogo novo é adicionado como comprado. Se desmarcares a opção de importar ficheiros digitais, só o catálogo e as capas são importados.
+5. Se o livro já existe, escolhe-o no campo Destino. As correspondências por identificador/ISBN/título e autor são propostas; também se verifica o hash dos ficheiros digitais para evitar duplicados. Revê correspondências ambíguas.
+6. Os livros existentes mantêm o estado, posição, notas, marcadores, datas e o ficheiro digital original. A atualização usa título, autor, ISBN e capa provenientes do Calibre. As etiquetas podem criar categorias se a opção for selecionada.
+7. A pasta Calibre é apenas lida, nunca modificada. Não se copia metadata.db nem se alteram os livros do Calibre. O formato PDF ou EPUB é guardado localmente no navegador quando selecionado; se existirem os dois, é preferido EPUB para novos livros. Outros formatos são tratados apenas como catálogo se existir OPF.
+8. Usa Chrome/Edge no PC para selecionar pastas. A importação não é uma sincronização automática: podes repetir a operação para atualizar metadados. O iPhone recebe os dados por backup/restauro completo.
