@@ -28,6 +28,7 @@ async function applyCalibreRows(){if(calibreBusy)return;let chosen=calibreRows.f
  if(useTags&&!category&&row.tags[0]){category=row.tags[0].slice(0,70);if(!nextCats.includes(category))nextCats.push(category)}
  let patch={title:row.title,author:row.author||existing?.author||'',isbn:row.isbn||existing?.isbn||'',cover:row.cover||existing?.cover||'',category,calibreId:row.uid||existing?.calibreId||''};
  let stored=null;if(formatFile&&(!existing?.digital||!await getDigitalFile(bid))){stored=formatFile;patch.digital=true;patch.format=/\.epub$/i.test(formatFile.name)?'EPUB':'PDF';patch.filename=formatFile.name;patch.fingerprint=digest}
+ let targetFile=stored||formatFile; if(targetFile&&!(existing?.format==='EPUB'?existing.readerTotal:existing?.pages)){try{let kind=/\.epub$/i.test(targetFile.name)?'EPUB':'PDF';let counts=await inspectReadingTotal(targetFile,kind);if(counts.pages)patch.pages=counts.pages;if(counts.readerTotal)patch.readerTotal=counts.readerTotal;patch.countMethod=counts.countMethod}catch{}}
  // Preserve statuses, dates, positions, notes, markers, and original digital file for matches.
  let entry=normalize({...state,categories:nextCats,books:[{...existing,...patch,id:bid,created:existing?.created||Date.now(),status:existing?.status||'owned',priority:existing?.priority||'Média'}]}).books[0];
  if(stored)await saveDigitalFile(bid,stored);

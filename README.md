@@ -1,4 +1,4 @@
-# RV Biblioteca PRO — V2.4
+# RV Biblioteca PRO — V2.5
 
 Aplicação web pessoal em português de Portugal. Não necessita de instalação de dependências nem de um servidor de base de dados.
 
@@ -65,3 +65,11 @@ Substitui os ficheiros antigos pelos desta versão, no mesmo repositório e URL.
 6. Os livros existentes mantêm o estado, posição, notas, marcadores, datas e o ficheiro digital original. A atualização usa título, autor, ISBN e capa provenientes do Calibre. As etiquetas podem criar categorias se a opção for selecionada.
 7. A pasta Calibre é apenas lida, nunca modificada. Não se copia metadata.db nem se alteram os livros do Calibre. O formato PDF ou EPUB é guardado localmente no navegador quando selecionado; se existirem os dois, é preferido EPUB para novos livros. Outros formatos são tratados apenas como catálogo se existir OPF.
 8. Usa Chrome/Edge no PC para selecionar pastas. A importação não é uma sincronização automática: podes repetir a operação para atualizar metadados. O iPhone recebe os dados por backup/restauro completo.
+
+## V2.5 — Correção de páginas e posições de leitura
+- Na Biblioteca digital, usa Atualizar páginas / secções para analisar livros cujo total está por identificar. Não é necessário reimportar.
+- O processo lê os ficheiros locais e identifica o número de páginas PDF ou o número de secções EPUB (ficheiros da sequência de leitura, não páginas impressas). Mostra o resultado e a causa das falhas. Caso o ficheiro não exista no dispositivo, usa Associar ficheiro novamente.
+- Se o leitor PDF falhar, tenta obter a contagem estrutural da árvore de páginas de PDFs não comprimidos. Não inventa números quando não existe uma contagem verificável.
+- Os novos livros importados do Calibre tentam identificar automaticamente os totais.
+- A percentagem de livros digitais utiliza a última posição de leitura, não a posição mais avançada visitada. Livros marcados Concluídos mostram 100%. Livros não iniciados mostram 0%; quando falta o total, mostra “por identificar” e “sem total”.
+- A atualização não altera ficheiros originais, notas, marcadores, última posição ou estado de leitura. O filtro Total por identificar ajuda a localizar os livros que ainda precisam de análise.
