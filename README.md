@@ -1,4 +1,4 @@
-# RV Biblioteca PRO — V2.1
+# RV Biblioteca PRO — V2.2
 
 Aplicação web pessoal em português de Portugal. Não necessita de instalação de dependências nem de um servidor de base de dados.
 
@@ -40,3 +40,11 @@ Substitui os ficheiros antigos pelos desta versão, no mesmo repositório e URL.
 - Objetivos mostra o histórico de livros concluídos e o tempo aproximado por mês. Usa Concluir no leitor para registar a data de conclusão.
 - Não se alterou a chave dos dados nem a base IndexedDB; atualizar no mesmo URL e navegador mantém os ficheiros e os registos, desde que não se limpe o armazenamento. Faz um backup completo antes de atualizar.
 - Atualiza os ficheiros todos no GitHub (incluindo vendor/). Se ainda vires a versão antiga depois da publicação, atualiza a página ou fecha e reabre a aplicação. A sincronização de dispositivos continua a ser manual, através de backup.
+
+## V2.2 — Correção de capas e do menu
+- O menu lateral tem deslocamento vertical próprio, incluindo quando o navegador está ampliado.
+- Em Biblioteca digital, Recuperar capas procura imagens dentro dos ficheiros já importados. O botão Alterar / recuperar capa de cada livro permite repetir a extração, pesquisar uma edição online (Open Library e Google Books), escolher uma imagem do PC ou indicar o URL de uma capa.
+- A recuperação local melhora também os títulos e autores em falta, quando disponíveis. A pesquisa online só é efetuada ao carregar em Pesquisar capas online e envia apenas título e autor aos serviços indicados.
+- O botão Backup completo está também no topo da Biblioteca digital.
+- Não é necessário reimportar livros. Atualiza os ficheiros no mesmo repositório, mantendo o mesmo URL e o armazenamento do navegador. Os mecanismos de recuperação não alteram a posição de leitura, os marcadores nem as notas.
+- Algumas edições não têm imagem incorporada; nesses casos usa a pesquisa online ou uma imagem manual. Os PDFs são apresentados pela imagem da primeira página, que nem sempre corresponde à capa editorial.
